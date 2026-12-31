@@ -1,0 +1,90 @@
+/* ch42 additions on top of the Agent Studio tokens in index.css. Colours come from the same variables. */
+
+.page { display: grid; gap: 18px; }
+.kpi-grid { margin-top: 2px; }
+.small { font-size: 0.85rem; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* Pipeline diagram */
+.eval-flow { width: 100%; height: auto; max-height: 150px; }
+.eval-flow-node rect {
+  fill: var(--surface-2);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  animation: eval-node-in 0.6s ease both;
+}
+.eval-flow-label { fill: var(--text); font-size: 13px; font-weight: 700; }
+.eval-flow-sub { fill: var(--text-muted); font-size: 11px; }
+.eval-flow-line {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  animation: dash 1.2s linear infinite;
+}
+.eval-flow-dot {
+  fill: var(--good);
+  filter: drop-shadow(0 0 4px var(--good));
+  animation: eval-travel 4.8s linear infinite;
+}
+@keyframes eval-travel {
+  from { transform: translateX(0); }
+  to { transform: translateX(640px); }
+}
+@keyframes eval-node-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Gate result */
+.gate-badge { font-size: 0.95rem; padding: 6px 14px; }
+.gate-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.gate-result { margin-top: 14px; display: grid; gap: 6px; }
+.gate-track { position: relative; overflow: visible; }
+.gate-track .bar-fill { position: relative; z-index: 1; }
+.gate-marker {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  z-index: 2;
+}
+.case-ring { width: 110px; height: 110px; }
+.case-ring-track { fill: none; stroke: var(--surface-2); stroke-width: 10; }
+.case-ring-fill {
+  fill: none;
+  stroke: var(--good);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 60px 60px;
+  transition: stroke-dashoffset 0.9s ease;
+}
+.case-ring-text { fill: var(--text); font-size: 18px; font-weight: 700; }
+
+/* API reference */
+.api-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.api-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.api-path { font-family: var(--mono); font-size: 0.95rem; }
+.api-summary { margin: 8px 0; }
+.api-meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 10px 0 0; font-size: 0.85rem; }
+.api-meta dt { color: var(--text-muted); }
+.api-meta dd { margin: 0; font-family: var(--mono); }
+
+/* Knowledge Base */
+.glossary { display: grid; gap: 12px; margin: 0; }
+.glossary .term dt { font-size: 1.05rem; font-weight: 700; }
+.glossary .term dd { margin: 6px 0 0; }
+.glossary .term p { margin: 4px 0; }
+.glossary .where code { font-size: 0.85rem; }
+.flow-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: step; }
+.flow-step { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+.flow-step h3 { margin: 0 0 4px; }
+.flow-step p { margin: 4px 0; }
+.quiz-done { text-align: center; display: grid; gap: 12px; justify-items: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .eval-flow-line, .eval-flow-dot { animation: none; }
+  .case-ring-fill { transition: none; }
+}

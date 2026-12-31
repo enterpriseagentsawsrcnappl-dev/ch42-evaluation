@@ -1,6 +1,7 @@
 # Local stack: the evaluation API plus PostgreSQL 16 with pgvector (score history).
 # Run: docker compose up --build   then open http://localhost:19042/docs
 # Quality gate (fails with exit 1 below threshold): docker compose --profile gate run --rm gate
+# UI (React, Vite preview): http://localhost:18042  (proxies /v1 and /docs to the api service)
 services:
   postgres:
     image: pgvector/pgvector:pg16
@@ -32,3 +33,9 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+
+  ui:
+    build: ./ui
+    depends_on:
+      - api
+    ports: ["18042:18042"]

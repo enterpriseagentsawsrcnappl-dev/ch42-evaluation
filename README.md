@@ -40,9 +40,36 @@ Result measured on this project: **63 tests, all passing; 97% line coverage of `
 ## Run the stack with Docker Compose
 
 ```bash
-docker compose up --build            # API on http://localhost:19042/docs
+docker compose up --build            # API on http://localhost:19042/docs, UI on http://localhost:18042
 docker compose --profile gate run --rm gate   # quality gate, exit 1 below threshold
 ```
+
+## UI
+
+Open http://localhost:18042 after `docker compose up --build`. The UI lives in `ui/` (Vite, React 18,
+TypeScript). It listens on port **18042**, and its dev and preview servers proxy `/v1`, `/health`,
+`/openapi.json` and `/docs` to the API (port 19042 on the host; `api:8000` inside compose).
+
+Left menu, in order:
+
+- **Overview**: the evaluation pipeline as an animated diagram, status cards, and a form that runs a
+  suite with a seed. The result shows PASS or FAIL for the gate, each metric against its threshold,
+  and the score history.
+- **API reference**: every operation from `/openapi.json` (method, path, summary, tags, models,
+  status codes), with a link to Swagger at `/docs`.
+- **Knowledge Base**: Term glossary, About this Project (PRD acceptance criteria and the README's
+  "Not exercised" list), Tools & Frameworks (versions from the project files), and Code explainer
+  (file layout, request flow, excerpts from the code).
+- **Check My Understanding** (bottom of the menu): 9 multiple-choice questions with explanations.
+
+UI checks, offline and without the API:
+
+```bash
+cd ui && npm ci && npm test && npm run build
+```
+
+Measured on this project: **38 UI tests, all passing; 94.7% line coverage of `ui/src`**. The build
+runs `tsc` and `vite build`.
 
 Compose validation (`docker compose config`) passed. The stack itself was **not started**
 (Docker was not running when this project was built), so the endpoints below are not curled
@@ -155,6 +182,26 @@ that is not in this folder:
 app/            config, suites, harness, agent, tools, llm, store, gate, main (API), mcp_server, seed, aws
 evals/datasets/ golden suite (synthetic)
 tests/unit/     63 offline tests
-docs/           architecture, request-flow, agentic-flow (Mermaid)
+docs/           architecture, request-flow, agentic-flow (Mermaid), screenshots
+ui/             React UI (Vite, TypeScript), port 18042
 .github/        quality-gate workflow
 ```
+
+## Screenshots
+
+UI pages, taken from the running compose stack with headless Chrome (files in `docs/screenshots/`):
+
+![Overview with the latest gate result](docs/screenshots/ui-overview.png)
+
+![API reference, rendered from /openapi.json](docs/screenshots/ui-api-reference.png)
+
+![Knowledge Base: About this Project](docs/screenshots/ui-knowledge-about.png)
+
+![Check My Understanding](docs/screenshots/ui-check-my-understanding.png)
+
+
+**Compose verification (31 Dec 2026):** `docker compose up --build` started the API and PostgreSQL containers, and `GET http://localhost:19042/health/live` returned HTTP 200. Statements elsewhere in this README that say the stack was not run describe the original build pass; this check ran afterwards.
+
+![Swagger UI](docs/screenshots/swagger.png)
+
+Swagger UI (`/docs`), captured from the running docker compose stack.
